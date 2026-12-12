@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeMatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>VibeMatch</h1>
+    <p>Ruh halini seç, sana uyan şarkıyı bul.</p>
+    <p class="counter"><strong id="count">0</strong> şarkı havuzda</p>
+  </header>
+
+  <main>
+    <section aria-label="Filtreler">
+      <input id="search" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Şarkı veya sanatçı ara">
+      <div id="langs" class="chips"></div>
+      <div id="tags" class="chips"></div>
+      <button id="clear" class="ghost" type="button">Filtreleri temizle</button>
+    </section>
+
+    <section id="similar" hidden>
+      <h2 id="similarTitle"></h2>
+      <button id="closeSimilar" class="ghost" type="button">Kapat</button>
+      <div id="similarList" class="grid"></div>
+    </section>
+
+    <section>
+      <h2 id="listTitle">Şarkılar</h2>
+      <div id="list" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Şarkı öner</h2>
+      <form id="form">
+        <label>Takma ad <input name="rumuz" required maxlength="30"></label>
+        <label>Şarkı adı <input name="sarki_adi" required maxlength="80"></label>
+        <label>Sanatçı <input name="sanatci" required maxlength="80"></label>
+        <label>Dil
+          <select name="dil">
+            <option>Türkçe</option>
+            <option>Yabancı</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Konular (en az bir tane)</legend>
+          <div id="formTags" class="chips"></div>
+        </fieldset>
+        <label>Kısa not <textarea name="not_mesaji" maxlength="160" rows="3"></textarea></label>
+        <button id="submit" class="primary">Şarkıyı ekle</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="songs_data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
